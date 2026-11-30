@@ -165,6 +165,16 @@ h1,h2,h3{font-weight:700;letter-spacing:-.5px}
   .nav-menu a{font-size:.75rem}
 }
 @media(min-width:1400px){main,.nav-container{max-width:1240px}}
+
+/* INFORMACIÓN PERSONAL */
+.member .btn-info{margin-top:1.25rem}
+.persona+.persona{border-top:1px dashed var(--border-color);margin-top:2.5rem;padding-top:2.5rem}
+.persona-title{font-size:1.5rem;margin-bottom:.25rem}
+.info-card .dato{margin-top:.75rem;font-size:.9rem;color:var(--text-muted)}
+.volver{display:inline-block;margin-top:1.25rem;color:var(--primary);text-decoration:none;font-family:var(--font-mono);font-size:.85rem}
+.volver:hover{text-decoration:underline}
+.persona,.member[id]{scroll-margin-top:6rem}
+@media(max-width:768px){.persona,.member[id]{scroll-margin-top:8.5rem}}
 </style>
 </head>
 <body>
@@ -184,7 +194,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.5px}
     <div class="nav-right">
     <ul class="nav-menu">
       <li><a href="#inicio">Inicio</a></li>
-      <li><a href="#sobre-nosotros">Sobre Nosotros</a></li>
+      <li><a href="#informacion-personal">Información Personal</a></li>
       <li><a href="#proyectos">Proyectos</a></li>
       <li><a href="#juego">Juego</a></li>
     </ul>
@@ -205,11 +215,11 @@ h1,h2,h3{font-weight:700;letter-spacing:-.5px}
 
     <div class="team">
       <!-- INTEGRANTE 1 -->
-      <article class="member">
+      <article class="member" id="perfil-felix">
         <img src="23.jpg" alt="Fotografía de Félix Antonio Cruz Santana" class="profile-img">
         <h2>Félix Antonio Cruz Santana</h2>
         <div class="badge-matricula">Matrícula: 25-EISN-2-047</div>
-        <p>Ingeniero en sonido actual estudiante de ingenieria en sistemas,cantante conpositor y productor, amante a las nuevas tegnologias .</p>
+        <p>Ingeniero en sonido y actual estudiante de Ingeniería en Sistemas; cantante, compositor y productor, amante de las nuevas tecnologías.</p>
         <div class="social-links">
           <a href="https://www.instagram.com/felixantoniocruzsantana/" target="_blank" rel="noopener noreferrer" class="social-btn instagram">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
@@ -224,10 +234,11 @@ h1,h2,h3{font-weight:700;letter-spacing:-.5px}
             YouTube
           </a>
         </div>
+        <a href="#info-felix" class="btn btn-info">Ver información personal</a>
       </article>
 
       <!-- INTEGRANTE 2 -->
-      <article class="member">
+      <article class="member" id="perfil-heiner">
         <!-- Para usar foto: reemplaza el div .avatar por <img src="heiner.jpg" alt="Heiner Amauris López" class="profile-img"> -->
         <img src="heiden.jpeg" alt="Fotografía de Heiner Amauris" class="profile-img">
         <h2>Heiner Amauris López</h2>
@@ -242,36 +253,52 @@ h1,h2,h3{font-weight:700;letter-spacing:-.5px}
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
             GitHub
           </a>
-         
+        </div>
+        <a href="#info-heiner" class="btn btn-info">Ver información personal</a>
       </article>
     </div>
   </section>
 
   <!-- SOBRE NOSOTROS -->
-  <section id="sobre-nosotros">
-    <h2 class="section-title">Información Personal & Profesional</h2>
-    <div class="info-grid">
-      <div class="info-card">
-        <h3>Perfil Académico</h3>
-        <p>Estudiantes de Ingeniería en Sistemas enfocados en la construcción de software escalable, gestión de bases de datos y desarrollo web moderno.</p>
-      </div>
-      <div class="info-card">
-        <h3>Habilidades Técnicas</h3>
-        <div class="skills-list">
-          <span class="skill-tag">HTML5 & CSS</span>
-          <span class="skill-tag">JavaScript</span>
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">C#</span>
-          <span class="skill-tag">sonido</span>
-          <span class="skill-tag">Producción Musical</span>
-          <span class="skill-tag">multimedia</span>
-          <span class="skill-tag">Redes (Cisco)</span>
+  <section id="informacion-personal">
+    <h2 class="section-title">Información Personal</h2>
+    <div class="persona" id="info-felix">
+      <h3 class="persona-title">Félix Antonio Cruz Santana</h3>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Perfil</h3>
+          <p>Ingeniero en sonido y actual estudiante de Ingeniería de Sistemas y Computación. Cantante, compositor y productor.</p>
+          <p class="dato"><strong>Matrícula:</strong> 25-EISN-2-047</p>
+        </div>
+        <div class="info-card">
+          <h3>Habilidades</h3>
+          <div class="skills-list"><span class="skill-tag">HTML5 & CSS</span><span class="skill-tag">JavaScript</span><span class="skill-tag">Python</span><span   class="skill-tag">Redes (Cisco)</span><span class="skill-tag">Ingeniería de sonido</span><span class="skill-tag">Producción musical</span><span class="skill-tag">Composición</span></div>
+        </div>
+        <div class="info-card">
+          <h3>Intereses y enfoque</h3>
+          <p>Desarrollo web y bases de datos, junto con la música y las nuevas tecnologías.</p>
         </div>
       </div>
-      <div class="info-card">
-        <h3>Enfoque Profesional</h3>
-        <p>Combinación de criterio técnico, estructura analítica y trabajo en equipo para desarrollar e implementar proyectos informáticos.</p>
-      </div>
+      <a href="#perfil-felix" class="volver">← Volver al perfil de Félix</a>
+    </div>
+    <div class="persona" id="info-heiner">
+      <h3 class="persona-title">Heiner Amauris López</h3>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Perfil</h3>
+          <p>Estudiante de Ingeniería de Sistemas y Computación.</p>
+          <p class="dato"><strong>Matrícula:</strong> 22-MISN-2-015</p>
+        </div>
+        <div class="info-card">
+          <h3>Habilidades</h3>
+          <div class="skills-list"><span class="skill-tag">HTML5 & CSS</span><span class="skill-tag">JavaScript</span><span class="skill-tag">Trading</span><span class="skill-tag">C#</span><span class="skill-tag">costomizar tenis </span><span class="skill-tag">Redes y agente de ventas</span></div>
+        </div>
+        <div class="info-card">
+          <h3>Intereses y enfoque</h3>
+          <p>Desarrollo de software y resolución de problemas, con criterio técnico y trabajo en equipo.</p>
+        </div>
+      </div
+      <a> </a>href="#perfil-heiner" class="volver">← Volver al perfil de Heiner</a>
     </div>
   </section>
 
@@ -281,14 +308,13 @@ h1,h2,h3{font-weight:700;letter-spacing:-.5px}
     <div class="projects-grid">
       <article class="project-card">
         <h3>Blog Académico · Félix</h3>
-        <p>Blog realizado para el examen parcial por Félix Antonio Cruz Santana.</p>
+        <p>Blog de Félix Antonio Cruz Santana camino a la santidad .</p>
         <a href="https://sites.google.com/view/misin-santidad/historia" target="_blank" rel="noopener noreferrer" class="btn">Acceder al Blog</a>
       </article>
       <article class="project-card">
         <h3>Blog Académico · Heiner</h3>
-        <p>Blog realizado para el examen parcial por Heiner Amauris López.</p>
-        <!-- Reemplaza el "#" por el enlace real del blog de Heiner -->
-        <a href="#" target="_blank" rel="noopener noreferrer" class="btn">Acceder al Blog</a>
+        <p>Blog de Heiner Amauris López notigame.</p>
+        <a href="https://sites.google.com/view/notigamesf/inicio" target="_blank" rel="noopener noreferrer" class="btn">Acceder al Blog</a>
       </article>
       <article class="project-card">
         <h3>Número Secreto</h3>
