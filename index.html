@@ -389,7 +389,7 @@ function barra(){
   $('progreso').style.background = pct > 50 ? 'var(--ok)' : pct > 25 ? '#facc15' : 'var(--bad)';
 }
 
-function nuevaPartida(){
+function nuevaPartida(enfocar = true){
   nivel = $('nivel').value;
   const cfg = NIVELES[nivel];
   secreto = Math.floor(Math.random() * cfg.max) + 1;
@@ -399,7 +399,7 @@ function nuevaPartida(){
   $('intentos').textContent = intentos; $('historial').textContent = '';
   decir('¡Empieza a jugar!', 'info');
   input.value = ''; input.disabled = $('adivinar').disabled = false;
-  mostrarRecord(); barra(); input.focus();
+  mostrarRecord(); barra(); if(enfocar) input.focus();
 }
 
 function terminar(){ terminado = true; input.disabled = $('adivinar').disabled = true; }
@@ -451,10 +451,10 @@ function adivinar(){
 
 juego.addEventListener('animationend', () => juego.classList.remove('shake'));
 $('adivinar').addEventListener('click', adivinar);
-$('reiniciar').addEventListener('click', nuevaPartida);
-$('nivel').addEventListener('change', nuevaPartida);
+$('reiniciar').addEventListener('click', () => nuevaPartida(true));
+$('nivel').addEventListener('change', () => nuevaPartida(true));
 input.addEventListener('keydown', e => { if(e.key === 'Enter') adivinar(); });
-nuevaPartida();
+nuevaPartida(false);
 </script>
 </body>
 </html>
