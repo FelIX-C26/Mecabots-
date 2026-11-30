@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<title>MecaBots | Portafolio Profesional | Félix Cruz & Heiner López</title>
+<style>
+:root{
+  --bg-dark:#0f172a;--card-bg:rgba(30,41,59,.7);--primary:#38bdf8;--primary-hover:#0284c7;
+  --accent:#818cf8;--text-main:#f8fafc;--text-muted:#94a3b8;--border-color:rgba(255,255,255,.1);
+  --header-bg:rgba(15,23,42,.85);--input-bg:rgba(15,23,42,.8);--ok:#4ade80;--bad:#f87171;
+  --font-family:'Space Grotesk','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,'Cascadia Code',Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-family);background:var(--bg-dark);color:var(--text-main);line-height:1.6}
+
+header{position:fixed;top:0;width:100%;background:var(--header-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--border-color);z-index:1000}
+.nav-container{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem}
+.logo{font-size:1.25rem;font-weight:700;color:var(--primary);text-decoration:none}
+.nav-menu{display:flex;list-style:none;gap:2rem}
+.nav-menu a{color:var(--text-main);text-decoration:none;font-weight:500;transition:color .3s}
+.nav-menu a:hover{color:var(--primary)}
+
+main{max-width:1100px;margin:0 auto;padding:6rem 2rem 2rem}
+section{padding:4rem 0;border-bottom:1px solid var(--border-color)}
+section:last-of-type{border-bottom:none}
+.section-title{font-size:2rem;color:var(--primary);margin-bottom:1.5rem;position:relative;display:inline-block}
+.section-title::after{content:'';position:absolute;width:50%;height:3px;background:var(--accent);bottom:-6px;left:0;border-radius:2px}
+.intro{color:var(--text-muted);max-width:700px;margin-bottom:1rem}
+
+/* INICIO */
+.hero-head{text-align:center;padding:2rem 0}
+.hero-head h1{font-size:2.6rem;background:linear-gradient(135deg,var(--text-main),var(--primary));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-head p{color:var(--text-muted);max-width:650px;margin:.75rem auto 1.5rem}
+
+/* PERFILES */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:2rem}
+.member{background:var(--card-bg);border:1px solid var(--border-color);border-radius:14px;padding:2rem;text-align:center}
+.profile-img{width:200px;height:200px;border-radius:50%;object-fit:cover;border:4px solid var(--primary);box-shadow:0 0 25px rgba(56,189,248,.25);margin-bottom:1rem}
+.avatar{display:flex;align-items:center;justify-content:center;width:200px;height:200px;border-radius:50%;margin:0 auto 1rem;border:4px solid var(--accent);font-size:3.5rem;font-weight:700;color:var(--accent);background:rgba(129,140,248,.1)}
+.member h2{font-size:1.4rem}
+.badge-matricula{display:inline-block;background:rgba(56,189,248,.1);color:var(--primary);border:1px solid var(--primary);padding:.3rem .8rem;border-radius:20px;font-size:.9rem;font-weight:600;margin:.5rem 0 1rem}
+.member p{color:var(--text-muted);font-size:.95rem}
+
+.social-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:1.25rem}
+.social-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem 1rem;border-radius:8px;text-decoration:none;font-weight:600;font-size:.9rem;color:var(--text-main);background:var(--card-bg);border:1px solid var(--border-color);transition:transform .25s,border-color .25s,background .25s}
+.social-btn:hover{transform:translateY(-3px)}
+.social-btn.instagram:hover{border-color:#e1306c;background:rgba(225,48,108,.15)}
+.social-btn.github:hover{border-color:#38bdf8;background:rgba(56,189,248,.15)}
+.social-btn.youtube:hover{border-color:#f00;background:rgba(255,0,0,.15)}
+.social-btn svg{width:18px;height:18px;fill:currentColor}
+
+/* SOBRE NOSOTROS */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.5rem;margin-top:1.5rem}
+.info-card{background:var(--card-bg);border:1px solid var(--border-color);border-radius:12px;padding:1.5rem}
+.info-card h3{color:var(--accent);margin-bottom:.75rem}
+.skills-list{display:flex;flex-wrap:wrap;gap:.5rem}
+.skill-tag{background:rgba(255,255,255,.05);border:1px solid var(--border-color);padding:.3rem .7rem;border-radius:6px;font-size:.85rem}
+
+/* PROYECTOS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:2rem;margin-top:2rem}
+.project-card{background:var(--card-bg);border:1px solid var(--border-color);border-radius:12px;padding:1.5rem;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.project-card:hover{transform:translateY(-5px);box-shadow:0 10px 20px rgba(0,0,0,.3)}
+.project-card h3{margin-bottom:.5rem}
+.project-card p{color:var(--text-muted);font-size:.95rem;margin-bottom:1.5rem;flex-grow:1}
+.btn{display:inline-block;text-align:center;background:var(--primary);color:#0f172a;font-weight:600;padding:.75rem 1.25rem;border-radius:8px;text-decoration:none;border:none;cursor:pointer;font-size:1rem;font-family:inherit;transition:background .3s}
+.btn:hover{background:var(--primary-hover);color:#fff}
+
+/* JUEGO */
+.game{background:var(--card-bg);border:1px solid var(--border-color);border-radius:14px;padding:2rem;max-width:520px;margin:1.5rem auto 0;text-align:center}
+.game-stats{display:flex;justify-content:space-around;margin-bottom:1.25rem;color:var(--text-muted);font-size:.95rem}
+.game-stats strong{color:var(--text-main);font-size:1.2rem;display:block}
+.game-input{display:flex;gap:.75rem;justify-content:center;margin-bottom:1rem}
+.game-input input{width:130px;padding:.7rem;border-radius:8px;border:1px solid var(--border-color);background:var(--input-bg);color:var(--text-main);font-size:1.1rem;text-align:center;font-family:inherit}
+.game-input input:focus{outline:2px solid var(--primary)}
+#mensaje{min-height:2.2rem;font-weight:600;font-size:1.05rem;margin-bottom:.75rem}
+#mensaje.ok{color:var(--ok)}#mensaje.bad{color:var(--bad)}#mensaje.info{color:var(--primary)}
+#historial{color:var(--text-muted);font-size:.9rem;margin-bottom:1rem;min-height:1.4rem}
+#reiniciar{background:transparent;color:var(--primary);border:1px solid var(--primary)}
+#reiniciar:hover{background:var(--primary);color:#0f172a}
+
+footer{text-align:center;padding:2rem;color:var(--text-muted);border-top:1px solid var(--border-color);font-size:.9rem}
+
+@media(max-width:768px){
+  .hero-head h1{font-size:2rem}
+  .nav-container{padding:1rem}
+  .nav-menu{gap:.9rem;font-size:.9rem}
+  main{padding:6rem 1rem 2rem}
+}
+
+/* INTERACTIVIDAD */
+[data-theme=light]{--bg-dark:#f1f5f9;--card-bg:rgba(255,255,255,.9);--text-main:#0f172a;--text-muted:#475569;--border-color:rgba(15,23,42,.14);--header-bg:rgba(241,245,249,.9);--input-bg:#fff;--primary:#0284c7;--primary-hover:#0369a1;--accent:#6366f1}
+body{transition:background .4s,color .4s}
+.nav-right{display:flex;align-items:center;gap:1.5rem}
+#tema{background:var(--card-bg);border:1px solid var(--border-color);color:var(--text-main);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.1rem;transition:transform .3s}
+#tema:hover{transform:rotate(25deg) scale(1.1)}
+.nav-menu a{position:relative}
+.nav-menu a.active{color:var(--primary)}
+.nav-menu a::after{content:'';position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--primary);transition:width .3s}
+.nav-menu a:hover::after,.nav-menu a.active::after{width:100%}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.typing{font-size:1.25rem;color:var(--text-main);min-height:2rem;margin-bottom:1.25rem}
+.typing #rol{color:var(--primary);font-weight:600}
+.cursor{color:var(--accent);animation:parpadeo 1s steps(1) infinite}
+@keyframes parpadeo{50%{opacity:0}}
+.member{transition:transform .3s,box-shadow .3s,border-color .3s}
+.member:hover{transform:translateY(-8px);border-color:var(--primary);box-shadow:0 12px 28px rgba(56,189,248,.18)}
+.skill-tag{transition:transform .2s,background .2s,border-color .2s;cursor:default}
+.skill-tag:hover{transform:scale(1.12) rotate(-2deg);background:rgba(56,189,248,.18);border-color:var(--primary)}
+.nivel{margin-bottom:1.25rem;color:var(--text-muted)}
+.nivel select{margin-left:.5rem;padding:.45rem .7rem;border-radius:8px;border:1px solid var(--border-color);background:var(--input-bg);color:var(--text-main);font-family:inherit;cursor:pointer}
+.barra{height:8px;border-radius:6px;background:var(--border-color);overflow:hidden;margin-bottom:1.25rem}
+#progreso{height:100%;width:100%;background:var(--ok);transition:width .4s,background .4s}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.confeti{position:fixed;top:-12px;width:10px;height:14px;z-index:2000;pointer-events:none;animation:caer 2.8s linear forwards}
+@keyframes caer{to{transform:translateY(105vh) rotate(720deg);opacity:.8}}
+#arriba{position:fixed;right:1.25rem;bottom:1.25rem;width:44px;height:44px;border-radius:50%;border:none;background:var(--primary);color:#0f172a;font-size:1.3rem;font-weight:700;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:900}
+#arriba.show{opacity:1;pointer-events:auto}
+#arriba:hover{transform:translateY(-4px)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* TIPOGRAFÍA TECNOLÓGICA Y JUVENIL */
+html{-webkit-text-size-adjust:100%}
+body{background-image:radial-gradient(circle at 15% 10%,rgba(56,189,248,.12),transparent 40%),radial-gradient(circle at 85% 40%,rgba(129,140,248,.12),transparent 40%);background-attachment:fixed;overflow-x:hidden}
+img{max-width:100%}
+h1,h2,h3{font-weight:700;letter-spacing:-.5px}
+.logo,.badge-matricula,.btn,.skill-tag,.social-btn,.nav-menu a,.game-stats strong,#mensaje,#historial,.nivel,.typing{font-family:var(--font-mono)}
+.logo{font-size:1.1rem}
+.logo{display:inline-flex;align-items:center;gap:.6rem}
+.logo-img{width:34px;height:34px;object-fit:contain;color:var(--primary);flex-shrink:0}
+.nav-menu a{font-size:.85rem;text-transform:uppercase;letter-spacing:1px}
+.section-title{font-size:clamp(1.5rem,5vw,2.2rem)}
+.hero-head h1{font-size:clamp(2rem,8vw,3.4rem);line-height:1.1}
+.badge-matricula{font-size:.8rem;letter-spacing:.5px}
+.btn{font-size:.9rem;text-transform:uppercase;letter-spacing:.8px;min-height:44px;line-height:1.4}
+.btn:hover{box-shadow:0 0 18px rgba(56,189,248,.55);transform:translateY(-2px)}
+.skill-tag{font-size:.8rem}
+.social-btn{font-size:.82rem;min-height:44px}
+.game-stats strong{font-size:1.5rem;color:var(--primary)}
+.member h2,.project-card h3,.info-card h3{font-weight:700}
+
+/* RESPONSIVE: celulares, tablets y escritorio */
+@media(max-width:768px){
+  .nav-container{flex-wrap:wrap;gap:.5rem;padding:.7rem 1rem}
+  .nav-right{display:contents}
+  #tema{order:2}
+  .nav-menu{order:3;width:100%;justify-content:center;flex-wrap:wrap;gap:.4rem 1.1rem}
+  main{padding-top:8rem}
+}
+@media(max-width:480px){
+  section{padding:2.5rem 0}
+  .member{padding:1.25rem}
+  .profile-img,.avatar{width:150px;height:150px}
+  .avatar{font-size:2.6rem}
+  .game{padding:1.25rem}
+  .game-input{flex-wrap:wrap}
+  .game-input input{flex:1;min-width:110px}
+  .social-links{gap:.5rem}
+  .nav-menu a{font-size:.75rem}
+}
+@media(min-width:1400px){main,.nav-container{max-width:1240px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="#inicio" class="logo">
+      <!-- LOGO: para usar tu propia imagen, borra el <svg> y pon: <img src="logo.png" alt="Logo MecaBots" class="logo-img"> -->
+      <svg class="logo-img" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 3v4"/><circle cx="16" cy="3" r="1.2" fill="currentColor"/>
+        <rect x="6" y="8" width="20" height="16" rx="4"/>
+        <circle cx="12" cy="16" r="2" fill="currentColor"/><circle cx="20" cy="16" r="2" fill="currentColor"/>
+        <path d="M12 21h8"/><path d="M3 15v4M29 15v4"/>
+      </svg>
+      <span>MecaBots</span>
+    </a>
+    <div class="nav-right">
+    <ul class="nav-menu">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#sobre-nosotros">Sobre Nosotros</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#juego">Juego</a></li>
+    </ul>
+    <button id="tema" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- INICIO -->
+  <section id="inicio">
+    <div class="hero-head">
+      <h1>Portafolio Profesional</h1>
+      <p>Estudiantes de Ingeniería de Sistemas y Computación, apasionados por la tecnología, el desarrollo de software y las soluciones creativas y eficientes.</p>
+      <p class="typing">Somos <span id="rol"></span><span class="cursor">|</span></p>
+      <a href="#juego" class="btn">Jugar Número Secreto</a>
+    </div>
+
+    <div class="team">
+      <!-- INTEGRANTE 1 -->
+      <article class="member">
+        <img src="23.jpg" alt="Fotografía de Félix Antonio Cruz Santana" class="profile-img">
+        <h2>Félix Antonio Cruz Santana</h2>
+        <div class="badge-matricula">Matrícula: 25-EISN-2-047</div>
+        <p>Estudiante de Ingeniería de Sistemas y Computación enfocado en desarrollo web y bases de datos.</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/felixantoniocruzsantana/" target="_blank" rel="noopener noreferrer" class="social-btn instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+            Instagram
+          </a>
+          <a href="https://github.com/FelIX-C26" target="_blank" rel="noopener noreferrer" class="social-btn github">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+            GitHub
+          </a>
+          <a href="https://www.youtube.com/@Keirozzoficial" target="_blank" rel="noopener noreferrer" class="social-btn youtube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            YouTube
+          </a>
+        </div>
+      </article>
+
+      <!-- INTEGRANTE 2 -->
+      <article class="member">
+        <!-- Para usar foto: reemplaza el div .avatar por <img src="heiner.jpg" alt="Heiner Amauris López" class="profile-img"> -->
+        <img src="heiden.jpeg" alt="Fotografía de Heiner Amauris" class="profile-img">
+        <h2>Heiner Amauris López</h2>
+        <div class="badge-matricula">Matrícula: 22-MISN-2-015</div>
+        <p>Estudiante de Ingeniería de Sistemas y Computación interesado en el desarrollo de software y la resolución de problemas.</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/heiner_l26/" target="_blank" rel="noopener noreferrer" class="social-btn instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+            Instagram
+          </a>
+          <a href="https://github.com/Bumi26" target="_blank" rel="noopener noreferrer" class="social-btn github">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+            GitHub
+          </a>
+         
+      </article>
+    </div>
+  </section>
+
+  <!-- SOBRE NOSOTROS -->
+  <section id="sobre-nosotros">
+    <h2 class="section-title">Información Personal & Profesional</h2>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Perfil Académico</h3>
+        <p>Estudiantes de Ingeniería en Sistemas enfocados en la construcción de software escalable, gestión de bases de datos y desarrollo web moderno.</p>
+      </div>
+      <div class="info-card">
+        <h3>Habilidades Técnicas</h3>
+        <div class="skills-list">
+          <span class="skill-tag">HTML5 & CSS</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">C#</span>
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">Redes (Cisco)</span>
+        </div>
+      </div>
+      <div class="info-card">
+        <h3>Enfoque Profesional</h3>
+        <p>Combinación de criterio técnico, estructura analítica y trabajo en equipo para desarrollar e implementar proyectos informáticos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section id="proyectos">
+    <h2 class="section-title">Proyectos</h2>
+    <div class="projects-grid">
+      <article class="project-card">
+        <h3>Blog Académico · Félix</h3>
+        <p>Blog realizado para el examen parcial por Félix Antonio Cruz Santana.</p>
+        <a href="https://sites.google.com/view/misin-santidad/historia" target="_blank" rel="noopener noreferrer" class="btn">Acceder al Blog</a>
+      </article>
+      <article class="project-card">
+        <h3>Blog Académico · Heiner</h3>
+        <p>Blog realizado para el examen parcial por Heiner Amauris López.</p>
+        <!-- Reemplaza el "#" por el enlace real del blog de Heiner -->
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn">Acceder al Blog</a>
+      </article>
+      <article class="project-card">
+        <h3>Número Secreto</h3>
+        <p>Juego de adivinanza: encuentra el número entre 1 y 100 en máximo 10 intentos.</p>
+        <a href="#juego" class="btn">Jugar ahora</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- JUEGO -->
+  <section id="juego">
+    <h2 class="section-title">Número Secreto</h2>
+    <p class="intro">Pensé un número del 1 al <span id="rango">100</span>. Tienes <span id="total">10</span> intentos para adivinarlo. ¡Te daré pistas de frío y calor!</p>
+    <div class="game">
+      <div class="nivel">
+        <label for="nivel">Dificultad:</label>
+        <select id="nivel">
+          <option value="facil">Fácil (1-50)</option>
+          <option value="normal" selected>Normal (1-100)</option>
+          <option value="dificil">Difícil (1-500)</option>
+        </select>
+      </div>
+      <div class="game-stats">
+        <div><strong id="intentos">10</strong>Intentos</div>
+        <div><strong id="partidas">0</strong>Victorias</div>
+        <div><strong id="record">-</strong>Récord</div>
+      </div>
+      <div class="barra"><div id="progreso"></div></div>
+      <div class="game-input">
+        <input type="number" id="numero" min="1" max="100" placeholder="1 - 100" aria-label="Tu número">
+        <button class="btn" id="adivinar">Adivinar</button>
+      </div>
+      <div id="mensaje" class="info" aria-live="polite">¡Empieza a jugar!</div>
+      <div id="historial"></div>
+      <button class="btn" id="reiniciar">Nueva partida</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 Félix Antonio Cruz Santana & Heiner Amauris López. Todos los derechos reservados.</p>
+</footer>
+
+<button id="arriba" aria-label="Volver arriba">↑</button>
+<script>
+const $ = id => document.getElementById(id);
+const guardar = (k,v) => { try { localStorage.setItem(k,v); } catch(e){} };
+const leer = k => { try { return localStorage.getItem(k); } catch(e){ return null; } };
+
+/* Tema claro/oscuro */
+function aplicarTema(t){
+  document.documentElement.dataset.theme = t;
+  $('tema').textContent = t === 'light' ? '☀️' : '🌙';
+}
+aplicarTema(leer('tema') || 'dark');
+$('tema').addEventListener('click', () => {
+  const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  aplicarTema(t); guardar('tema', t);
+});
+
+/* Efecto de escritura */
+const roles = ['estudiantes de Ingeniería de Sistemas','desarrolladores web en formación','apasionados por la tecnología','un equipo listo para crear'];
+let r = 0, c = 0, borrando = false;
+function escribir(){
+  const txt = roles[r];
+  c += borrando ? -1 : 1;
+  $('rol').textContent = txt.slice(0, c);
+  let t = borrando ? 35 : 70;
+  if(!borrando && c === txt.length){ borrando = true; t = 1500; }
+  else if(borrando && c === 0){ borrando = false; r = (r + 1) % roles.length; t = 400; }
+  setTimeout(escribir, t);
+}
+escribir();
+
+/* Aparición al hacer scroll */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+}), {threshold:.15});
+document.querySelectorAll('.member,.info-card,.project-card,.game,.section-title').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+
+/* Menú activo + botón volver arriba */
+const links = [...document.querySelectorAll('.nav-menu a')];
+const so = new IntersectionObserver(es => es.forEach(e => {
+  if(e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+}), {rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(sec => so.observe(sec));
+window.addEventListener('scroll', () => $('arriba').classList.toggle('show', scrollY > 500));
+$('arriba').addEventListener('click', () => scrollTo({top:0, behavior:'smooth'}));
+
+/* JUEGO: NÚMERO SECRETO */
+const NIVELES = { facil:{max:50, intentos:12}, normal:{max:100, intentos:10}, dificil:{max:500, intentos:9} };
+let nivel, secreto, intentos, hechos, victorias = 0, terminado;
+const input = $('numero'), mensaje = $('mensaje'), juego = document.querySelector('.game');
+
+function decir(t, clase){ mensaje.textContent = t; mensaje.className = clase; }
+function mostrarRecord(){ const v = leer('ns_record_' + nivel); $('record').textContent = v || '-'; }
+function barra(){
+  const pct = intentos / NIVELES[nivel].intentos * 100;
+  $('progreso').style.width = pct + '%';
+  $('progreso').style.background = pct > 50 ? 'var(--ok)' : pct > 25 ? '#facc15' : 'var(--bad)';
+}
+
+function nuevaPartida(){
+  nivel = $('nivel').value;
+  const cfg = NIVELES[nivel];
+  secreto = Math.floor(Math.random() * cfg.max) + 1;
+  intentos = cfg.intentos; hechos = []; terminado = false;
+  $('rango').textContent = cfg.max; $('total').textContent = cfg.intentos;
+  input.max = cfg.max; input.placeholder = '1 - ' + cfg.max;
+  $('intentos').textContent = intentos; $('historial').textContent = '';
+  decir('¡Empieza a jugar!', 'info');
+  input.value = ''; input.disabled = $('adivinar').disabled = false;
+  mostrarRecord(); barra(); input.focus();
+}
+
+function terminar(){ terminado = true; input.disabled = $('adivinar').disabled = true; }
+
+function confeti(){
+  const colores = ['#38bdf8','#818cf8','#4ade80','#facc15','#f87171'];
+  for(let i = 0; i < 60; i++){
+    const d = document.createElement('span');
+    d.className = 'confeti';
+    d.style.left = Math.random() * 100 + 'vw';
+    d.style.background = colores[i % colores.length];
+    d.style.animationDelay = Math.random() * .8 + 's';
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 3800);
+  }
+}
+
+function temperatura(n){
+  const d = Math.abs(n - secreto), max = NIVELES[nivel].max;
+  return d <= max * .05 ? '🔥 ¡Caliente!' : d <= max * .15 ? '🌡️ Tibio' : '❄️ Frío';
+}
+
+function adivinar(){
+  if(terminado) return;
+  const n = parseInt(input.value, 10), max = NIVELES[nivel].max;
+  if(isNaN(n) || n < 1 || n > max){ decir('Escribe un número válido entre 1 y ' + max + '.', 'bad'); return; }
+  if(hechos.includes(n)){ decir('Ya probaste ese número. Intenta con otro.', 'bad'); return; }
+  hechos.push(n); intentos--;
+  $('intentos').textContent = intentos;
+  $('historial').textContent = 'Tus intentos: ' + hechos.join(', ');
+  barra();
+
+  if(n === secreto){
+    victorias++; $('partidas').textContent = victorias;
+    const rec = parseInt(leer('ns_record_' + nivel), 10);
+    let extra = '';
+    if(!rec || hechos.length < rec){ guardar('ns_record_' + nivel, hechos.length); mostrarRecord(); extra = ' ¡Nuevo récord!'; }
+    decir('🎉 ¡Correcto! Era el ' + secreto + ' y lo lograste en ' + hechos.length + ' intento(s).' + extra, 'ok');
+    confeti(); terminar();
+  } else if(intentos === 0){
+    decir('😢 Sin intentos. El número secreto era ' + secreto + '.', 'bad');
+    juego.classList.add('shake'); terminar();
+  } else {
+    decir((n < secreto ? '⬆️ Muy bajo. ' : '⬇️ Muy alto. ') + temperatura(n), 'bad');
+    juego.classList.add('shake');
+  }
+  input.value = ''; input.focus();
+}
+
+juego.addEventListener('animationend', () => juego.classList.remove('shake'));
+$('adivinar').addEventListener('click', adivinar);
+$('reiniciar').addEventListener('click', nuevaPartida);
+$('nivel').addEventListener('change', nuevaPartida);
+input.addEventListener('keydown', e => { if(e.key === 'Enter') adivinar(); });
+nuevaPartida();
+</script>
+</body>
+</html>
